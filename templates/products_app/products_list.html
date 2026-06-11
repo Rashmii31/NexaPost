@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block title %}Product Catalog — NexaPost{% endblock %}
+{% block meta_description %}Browse all products in the NexaPost product catalog, stored in an isolated database.{% endblock %}
+
+{% block content %}
+
+<!-- Page Header -->
+<div class="page-header-band">
+    <div class="container">
+        <div class="d-flex align-items-center gap-3 fade-in-up">
+            <div class="feature-icon-wrap icon-teal mb-0" style="margin-bottom:0 !important;">
+                <i class="bi bi-box-seam"></i>
+            </div>
+            <div>
+                <h1 class="mb-1" style="font-size:1.9rem;">Product Catalog</h1>
+                <p class="mb-0" style="color:var(--text-muted); font-size:0.9rem;">
+                    Sourced from <code style="color:var(--accent-secondary);">products_db.sqlite3</code> via
+                    <code style="color:var(--text-muted);">AppDatabaseRouter</code>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Products -->
+<div class="container py-5">
+
+    {% if products %}
+
+        <!-- Stats row -->
+        <div class="d-flex align-items-center justify-content-between mb-4 fade-in-up">
+            <p class="mb-0" style="color:var(--text-muted); font-size:0.9rem;">
+                <i class="bi bi-collection me-1"></i>
+                <strong style="color:var(--text-secondary);">{{ products|length }}</strong> product{% if products|length != 1 %}s{% endif %} found
+            </p>
+            <span class="tech-chip" style="font-size:0.78rem;">
+                <i class="bi bi-database-fill" style="color:#00d4aa;"></i> products_db.sqlite3
+            </span>
+        </div>
+
+        <div class="product-table-wrap fade-in-up delay-1">
+            <div class="table-responsive">
+                <table class="table table-dark table-hover table-borderless mb-0">
+                    <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">Product Name</th>
+                            <th scope="col">Weight</th>
+                            <th scope="col">Price</th>
+                            <th scope="col">Added On</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for product in products %}
+                        <tr>
+                            <td>
+                                <span class="post-meta-chip" style="font-size:0.75rem; padding:0.15rem 0.6rem;">
+                                    {{ product.id }}
+                                </span>
+                            </td>
+                            <td class="fw-semibold">{{ product.name }}</td>
+                            <td style="color:var(--text-muted);">
+                                <i class="bi bi-weight me-1" style="opacity:0.5;"></i>{{ product.weight }} kg
+                            </td>
+                            <td>
+                                <span class="price-badge">₹{{ product.price }}</span>
+                            </td>
+                            <td style="color:var(--text-muted); font-size:0.85rem;">
+                                <i class="bi bi-calendar-event me-1" style="opacity:0.5;"></i>{{ product.created_at|date:"d M Y" }}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    {% else %}
+        <div class="empty-state fade-in-up">
+            <i class="bi bi-box"></i>
+            <h4>No products found!</h4>
+            <p>Add products via the <a href="/admin/" style="color:var(--accent-primary);">Admin Panel</a> or load the fixtures.</p>
+            <a href="/admin/products_app/product/add/" class="btn-nexapost mt-3" id="btn-add-product">
+                <i class="bi bi-plus-circle"></i> Add Product
+            </a>
+        </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}

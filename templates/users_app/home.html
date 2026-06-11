@@ -1,0 +1,149 @@
+{% extends 'base.html' %}
+
+{% block title %}NexaPost — Where ideas connect{% endblock %}
+{% block meta_description %}NexaPost is a modern Django-powered platform for seamless blogging and product management with a dual-database architecture.{% endblock %}
+
+{% block content %}
+
+<!-- ============================================================
+     HERO SECTION
+============================================================ -->
+<section class="hero-nexapost text-center">
+    <div class="container">
+
+        <div class="fade-in-up">
+            <div class="hero-badge">
+                <i class="bi bi-stars"></i> Modern Django Platform
+            </div>
+        </div>
+
+        <h1 class="hero-title fade-in-up delay-1">
+            Your space to<br/>
+            <span class="text-gradient">write, share & explore.</span>
+        </h1>
+
+        <p class="hero-subtitle fade-in-up delay-2">
+            NexaPost brings together intelligent blogging and product management
+            under one seamless, beautifully crafted experience.
+        </p>
+
+        <div class="d-flex justify-content-center gap-3 flex-wrap fade-in-up delay-3">
+            {% if user.is_authenticated %}
+                <a href="{% url 'posts_list' %}" class="btn-nexapost" id="btn-view-posts">
+                    <i class="bi bi-list-ul"></i> View All Posts
+                </a>
+                <a href="{% url 'create_post' %}" class="btn-nexapost-outline" id="btn-write-post">
+                    <i class="bi bi-pencil-square"></i> Write a Post
+                </a>
+            {% else %}
+                <a href="{% url 'register' %}" class="btn-nexapost" id="btn-get-started">
+                    <i class="bi bi-person-plus"></i> Get Started Free
+                </a>
+                <a href="{% url 'login' %}" class="btn-nexapost-outline" id="btn-sign-in">
+                    <i class="bi bi-box-arrow-in-right"></i> Sign In
+                </a>
+            {% endif %}
+        </div>
+
+    </div>
+</section>
+
+<!-- ============================================================
+     STATS BAR
+============================================================ -->
+<div class="stats-bar">
+    <div class="container">
+        <div class="row g-3 justify-content-center">
+            <div class="col-6 col-md-3 stat-item fade-in-up">
+                <span class="stat-value">2</span>
+                <span class="stat-label">Databases</span>
+            </div>
+            <div class="col-6 col-md-3 stat-item fade-in-up delay-1">
+                <span class="stat-value">100%</span>
+                <span class="stat-label">Secure Auth</span>
+            </div>
+            <div class="col-6 col-md-3 stat-item fade-in-up delay-2">
+                <span class="stat-value">REST</span>
+                <span class="stat-label">Ready Design</span>
+            </div>
+            <div class="col-6 col-md-3 stat-item fade-in-up delay-3">
+                <span class="stat-value">∞</span>
+                <span class="stat-label">Scalable</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================================
+     KEY HIGHLIGHTS
+============================================================ -->
+<section class="py-5" style="padding-top: 5rem !important; padding-bottom: 5rem !important;">
+    <div class="container">
+
+        <div class="text-center mb-5 fade-in-up">
+            <p class="section-eyebrow"><i class="bi bi-lightning-fill me-1"></i> Platform Highlights</p>
+            <h2 class="section-title">Everything you need,<br/><span class="text-gradient">nothing you don't.</span></h2>
+            <p class="section-subtitle mx-auto">A carefully crafted platform built for performance, security, and developer clarity.</p>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Highlight 1 -->
+            <div class="col-md-4 fade-in-up delay-1">
+                <div class="glass-card p-4 h-100">
+                    <div class="feature-icon-wrap icon-indigo">
+                        <i class="bi bi-pencil-square"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2">Rich Blogging</h5>
+                    <p style="color:var(--text-muted); font-size:0.95rem; margin:0;">
+                        Create, publish and browse posts with a clean, distraction-free editor. Every voice matters.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Highlight 2 -->
+            <div class="col-md-4 fade-in-up delay-2">
+                <div class="glass-card p-4 h-100">
+                    <div class="feature-icon-wrap icon-teal">
+                        <i class="bi bi-box-seam"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2">Product Catalog</h5>
+                    <p style="color:var(--text-muted); font-size:0.95rem; margin:0;">
+                        Manage products in a dedicated, isolated database — clean architecture, clean separation of concerns.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Highlight 3 -->
+            <div class="col-md-4 fade-in-up delay-3">
+                <div class="glass-card p-4 h-100">
+                    <div class="feature-icon-wrap icon-rose">
+                        <i class="bi bi-shield-lock-fill"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2">Secure by Design</h5>
+                    <p style="color:var(--text-muted); font-size:0.95rem; margin:0;">
+                        PBKDF2 password hashing, CSRF protection, and login-guarded views ensure your data stays safe.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     CTA BAND
+============================================================ -->
+{% if not user.is_authenticated %}
+<section style="background: linear-gradient(135deg, rgba(108,99,255,0.12) 0%, rgba(0,212,170,0.08) 100%); border-top:1px solid rgba(255,255,255,0.06); border-bottom:1px solid rgba(255,255,255,0.06); padding: 4rem 0;">
+    <div class="container text-center fade-in-up">
+        <h2 class="section-title mb-3">Ready to start writing?</h2>
+        <p style="color:var(--text-muted); margin-bottom:2rem;">Join NexaPost today — it's free and takes less than a minute.</p>
+        <a href="{% url 'register' %}" class="btn-nexapost" id="btn-cta-register">
+            <i class="bi bi-arrow-right-circle"></i> Create Your Account
+        </a>
+    </div>
+</section>
+{% endif %}
+
+{% endblock %}
